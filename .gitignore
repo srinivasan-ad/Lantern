@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.local
+.next/
+dist/
+.lantern/
+repos/
+*.log
+.scratch/
+
+# Personal notes and Claude working files (kept locally, not published)
+TODO.md
+CONTEXT.md
+CLAUDE.md
+.claude/
+*claude*
