@@ -14,3 +14,8 @@ CONTEXT.md
 CLAUDE.md
 .claude/
 *claude*
+
+# Private notes (full benchmark log with personal notes)
+*.notes.md
+
+*.tsbuildinfo

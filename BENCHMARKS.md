@@ -18,7 +18,6 @@ npm run try:index -w backend -- ../repos/express
 | 2026-11-19 | One request per chunk, + header (path, kind, name, `search_document:`) | ~9.5 s | **39.6** | Warm. Runs: 36.5, 41.3, 39.6, 40.6, 37.7 → median 39.6. **Baseline.** |
 | 2026-11-20 | Batching, size 8 | 4.9 s | 77.1 | Runs: 75.0, 77.1, 77.7 → median 77.1. 1.9× baseline. |
 | 2026-11-20 | Batching, size 16 | ~4.7 s | 80.9 | Runs: 81.0, 80.9, 80.9 → median 80.9. |
-| 2026-11-20 | Batching, size 16 | ~4.7 s | 80.9 | Runs: 81.0, 80.0, 80.9 → median 80.9. |
 | 2026-11-20 | Batching, size 32 | 4.5 s | **83.8** | Runs: 92.4, 82.3, 83.8 → median 83.8 (92.4 was an outlier). **2.1× baseline.** |
 | 2026-11-20 | Batching, size 64 | 4.6 s | 82.4 | Runs: 83.2, 81.5 → about 82.4. Same as 32 within noise. |
 
@@ -31,9 +30,8 @@ and it flattens around 32 (64 is the same within noise). **Default: 32.** (The f
 
 ## Decision: which batch size? (2026-11-20)
 
-**Question:** Speed peaks at 32, but isn't 16 the best value, since it gets nearly the same speed with half the batch size?
-
-**Answer:** It depends on what a bigger batch costs. This is the "knee of the curve" trade-off:
+Speed peaks at 32, but 16 gets nearly the same speed at half the batch size. Which is better depends on what a bigger
+batch costs (the "knee of the curve" trade-off):
 
 | Batch size | Chunks/s | Share of peak |
 | --- | --- | --- |
@@ -46,8 +44,6 @@ and it flattens around 32 (64 is the same within noise). **Default: 32.** (The f
   progress updates since progress reports once per batch), **16** is the smarter pick: 96.5% of peak at half the size.
 
 **Decision:** use **32** for now. Revisit and consider **16** once indexing and answering questions can run on the GPU at the same time.
-
-Interview line: *"Throughput peaked at 32, but 16 reached 96% of that at half the batch size, so under memory pressure I'd choose 16."*
 
 ## Search quality: test penalty + duplicate skipping (2026-11-21)
 
