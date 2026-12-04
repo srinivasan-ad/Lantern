@@ -30,8 +30,8 @@ npm install --ignore-scripts
 ```powershell
 npm run dev
 ```
-- Backend: http://localhost:4000
-- Frontend: http://localhost:3000
+- Backend: http://localhost:{decide_port}
+- Frontend: http://localhost:3000{default_port}
 
 ## 4. Test scripts
 
